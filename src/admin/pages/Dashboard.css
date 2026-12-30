@@ -1,0 +1,328 @@
+.admin-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.admin-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.84rem;
+}
+
+.admin-notice svg {
+  flex-shrink: 0;
+}
+
+.admin-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 150px;
+  padding: 28px 20px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.84rem;
+}
+
+.admin-empty-state--tall {
+  min-height: 270px;
+}
+
+.admin-empty-state strong {
+  color: var(--color-text-secondary);
+  font-size: 0.92rem;
+}
+
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.admin-dash__split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.admin-dash__split--wide {
+  grid-template-columns: 1.55fr 1fr;
+}
+
+.admin-panel {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+}
+
+.admin-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-panel__head h2 {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.admin-panel__head p {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.admin-panel__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.admin-panel__link:hover {
+  text-decoration: underline;
+}
+
+/* Status Distribution Bars */
+.status-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.status-bar-row__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.status-bar-row__head strong {
+  color: var(--color-text);
+}
+
+.status-bar-track {
+  height: 9px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.status-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 360ms ease;
+}
+
+.bar--green { background-color: #16a34a; }
+.bar--blue { background-color: #2563eb; }
+.bar--orange { background-color: #ff5a1f; }
+.bar--indigo { background-color: #6366f1; }
+.bar--red { background-color: #dc2626; }
+
+/* Restaurant Rank List */
+.admin-rank-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.admin-rank-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.admin-rank-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-rank-info strong {
+  display: block;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-rank-info span {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.admin-rank-val {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  color: var(--color-text);
+}
+
+/* Data Tables & Status Pills (reused across Admin pages) */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.pay-pill,
+.ord-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.pay-pill--paid { background-color: var(--color-success-soft); color: var(--color-success); }
+.pay-pill--pending { background-color: #fef3c7; color: #b45309; }
+.pay-pill--failed { background-color: var(--color-danger-soft); color: var(--color-danger); }
+.pay-pill--refunded { background-color: #eef2ff; color: #4338ca; }
+
+.ord-pill--delivered { background-color: var(--color-success-soft); color: var(--color-success); }
+.ord-pill--out-for-delivery { background-color: #eff6ff; color: #1d4ed8; }
+.ord-pill--preparing { background-color: var(--color-primary-soft); color: var(--color-primary-dark); }
+.ord-pill--confirmed { background-color: #eef2ff; color: #4338ca; }
+.ord-pill--cancelled { background-color: var(--color-danger-soft); color: var(--color-danger); }
+
+/* Popular Dishes List */
+.admin-dish-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-dish-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-dish-item img {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--color-surface-alt);
+}
+
+.admin-dish-item__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-dish-item__info strong {
+  display: block;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-dish-item__info span {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.admin-dish-item__meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.admin-dish-item__meta strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.admin-dish-item__meta span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--color-rating);
+}
+
+@media (max-width: 1200px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .admin-dash__split,
+  .admin-dash__split--wide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

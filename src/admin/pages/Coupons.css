@@ -1,0 +1,18 @@
+.admin-coupons {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.coupon-code-chip {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px dashed var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+}

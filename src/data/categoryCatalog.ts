@@ -1,0 +1,483 @@
+import type { DietaryType, FoodItem } from '../types';
+
+type DishSeed = readonly [
+  restaurantId: string,
+  restaurantName: string,
+  name: string,
+  description: string,
+  price: number,
+  dietary: DietaryType,
+  rating: number,
+  preparationTime: string,
+  image: string,
+  isBestseller?: boolean,
+];
+
+const IMG = {
+  biryani:
+    'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=80',
+  indian:
+    'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=700&q=80',
+  curry:
+    'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80',
+  thali:
+    'https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80',
+  pizza1:
+    'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=80',
+  pizza2:
+    'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80',
+  pizza3:
+    'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80',
+  burger1:
+    'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80',
+  burger2:
+    'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80',
+  sushi1:
+    'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=80',
+  sushi2:
+    'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=80',
+  dosa:
+    'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80',
+  idli:
+    'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=700&q=80',
+  seafood:
+    'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=700&q=80',
+  healthy1:
+    'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80',
+  healthy2:
+    'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=80',
+  salad:
+    'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80',
+  tacos:
+    'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80',
+  burrito:
+    'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80',
+  fries:
+    'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80',
+  noodles:
+    'https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=700&q=80',
+  momos:
+    'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=700&q=80',
+  ramen:
+    'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80',
+  chaat:
+    'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80',
+  sandwich:
+    'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80',
+  thai:
+    'https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=700&q=80',
+  padthai:
+    'https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=700&q=80',
+  donut:
+    'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80',
+  cake:
+    'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80',
+  smoothie:
+    'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=700&q=80',
+  coffee:
+    'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=700&q=80',
+} as const;
+
+const BIRYANI_SEEDS: readonly DishSeed[] = [
+  ['rest-08', 'Nizam Royal Biryani', 'Donne Chicken Biryani', 'Karnataka-style green chili, mint, and coriander Seeraga samba rice served in classic style.', 299, 'non-veg', 4.7, '20 min', IMG.biryani, true],
+  ['rest-08', 'Nizam Royal Biryani', 'Donne Mutton Biryani', 'Slow-simmered tender mutton folded into aromatic herb-spiced donne rice.', 389, 'non-veg', 4.7, '24 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Donne Egg Biryani', 'Masala boiled eggs served with fragrant green-herb donne biryani rice.', 219, 'non-veg', 4.5, '18 min', IMG.biryani],
+  ['rest-01', 'Spice Route Kitchen', 'Boneless Chicken Tikka Biryani', 'Smoky tandoor-charred boneless chicken tikka sealed inside spiced basmati dum rice.', 359, 'non-veg', 4.8, '22 min', IMG.biryani, true],
+  ['rest-01', 'Spice Route Kitchen', 'Afghani Malai Chicken Biryani', 'Mild creamy cashew-saffron biryani with tender malai marinated chicken.', 369, 'non-veg', 4.7, '22 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Bamboo Chicken Biryani', 'Infused with earthy aroma from slow-steaming inside natural green bamboo.', 419, 'non-veg', 4.8, '26 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Pot Clay Handi Chicken Biryani', 'Sealed earthen handi dum biryani preserving rich whole-spice vapors.', 379, 'non-veg', 4.8, '25 min', IMG.biryani, true],
+  ['rest-08', 'Nizam Royal Biryani', 'Pot Clay Handi Mutton Biryani', 'Fall-off-the-bone mutton slow-cooked in clay handi with golden fried onions.', 459, 'non-veg', 4.8, '28 min', IMG.biryani],
+  ['rest-01', 'Spice Route Kitchen', 'Mushroom Pepper Dum Biryani', 'Button mushrooms tossed in cracked black pepper and layered with saffron rice.', 269, 'veg', 4.5, '18 min', IMG.indian],
+  ['rest-01', 'Spice Route Kitchen', 'Soya Chaap Dum Biryani', 'Tandoor-roasted soya chaap ribbons folded into rich spiced masala rice.', 279, 'veg', 4.6, '20 min', IMG.indian],
+  ['rest-08', 'Nizam Royal Biryani', 'Kaju Paneer Shahi Biryani', 'Roasted cashews, saffron strands, and spiced paneer cubes over fragrant rice.', 309, 'veg', 4.6, '20 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Guntur Chili Chicken Biryani', 'Fiery Andhra-style biryani packed with roasted Guntur red chilies and curry leaves.', 349, 'non-veg', 4.7, '22 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Gongura Chicken Biryani', 'Tangy sorrel leaf paste combined with juicy chicken and aromatic basmati rice.', 359, 'non-veg', 4.7, '22 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Gongura Mutton Biryani', 'Signature Andhra tangy gongura masala cooked slow with tender mutton.', 439, 'non-veg', 4.7, '25 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Nalli Nihari Mutton Biryani', 'Slow-braised lamb shank nestled in aromatic bone-broth dum rice.', 519, 'non-veg', 4.9, '30 min', IMG.biryani, true],
+  ['rest-01', 'Spice Route Kitchen', 'Keema Matar Dum Biryani', 'Spiced minced meat and sweet green peas layered with caramelized onion rice.', 389, 'non-veg', 4.7, '24 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Ulava Charu Chicken Biryani', 'Traditional roasted horsegram essence blended into flavorful spiced biryani.', 369, 'non-veg', 4.6, '24 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Bejawada Chicken Boneless Biryani', 'Crisp coastal-spiced chicken bites crowned over masala dum basmati rice.', 349, 'non-veg', 4.7, '22 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Sindhi Spiced Chicken Biryani', 'Tangy tomato, dried plum, and potato spiced biryani finished with mint.', 359, 'non-veg', 4.6, '24 min', IMG.biryani],
+  ['rest-01', 'Spice Route Kitchen', 'Bombay Chicken Dum Biryani', 'Golden spiced potatoes and juicy chicken layered with sweet-spicy masala.', 339, 'non-veg', 4.6, '22 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Bhatkali Coastal Chicken Biryani', 'Aromatic Mangalore-style onion-green chili masala chicken biryani.', 349, 'non-veg', 4.7, '22 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Memoni Lamb Biryani', 'Rich yogurt-braised lamb with warm garam masala and crisp golden shallots.', 449, 'non-veg', 4.7, '26 min', IMG.biryani],
+  ['rest-01', 'Spice Route Kitchen', 'Veg Hyderabadi Kachhi Biryani', 'Classic dum vegetable medley sealed with saffron milk, mint, and rose water.', 249, 'veg', 4.5, '18 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Mini Chicken Dum Biryani Bowl', 'Single-serve value bowl of Hyderabadi chicken biryani with cooling raita.', 209, 'non-veg', 4.5, '16 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Mini Veg Paneer Biryani Bowl', 'Compact lunch bowl of saffron paneer biryani with salan.', 189, 'veg', 4.4, '15 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Family Pack Chicken Biryani (Serves 4)', 'Generous bucket of dum chicken biryani with raita, salan, and sweet.', 999, 'non-veg', 4.9, '28 min', IMG.biryani, true],
+  ['rest-08', 'Nizam Royal Biryani', 'Family Pack Veg Biryani (Serves 4)', 'Celebration bucket of Nizami veg biryani with sides and gulab jamun.', 849, 'veg', 4.7, '26 min', IMG.biryani],
+  ['rest-01', 'Spice Route Kitchen', 'Kuska Plain Dum Biryani Rice', 'Flavorful spiced biryani rice slow-cooked without meat, great with curries.', 179, 'veg', 4.4, '14 min', IMG.biryani],
+  ['rest-08', 'Nizam Royal Biryani', 'Zafrani Chicken 65 Biryani', 'Crispy red-chili Chicken 65 chunks crowning aromatic saffron basmati.', 359, 'non-veg', 4.8, '22 min', IMG.biryani, true],
+];
+
+const PIZZA_SEEDS: readonly DishSeed[] = [
+  ['rest-02', 'Forno Woodfire Pizza', 'Classic Neapolitan Marinara', 'Pure San Marzano tomato, sliced garlic, wild oregano, and extra-virgin olive oil.', 339, 'veg', 4.6, '16 min', IMG.pizza3],
+  ['rest-02', 'Forno Woodfire Pizza', 'Diavola Spicy Salami Pizza', 'Blistered sourdough topped with spicy salami, chili oil, fior di latte, and basil.', 529, 'non-veg', 4.8, '18 min', IMG.pizza1, true],
+  ['rest-02', 'Forno Woodfire Pizza', 'Capricciosa Classic Pizza', 'Artichoke hearts, kalamata olives, roasted mushrooms, and stretchy mozzarella.', 479, 'veg', 4.6, '18 min', IMG.pizza2],
+  ['rest-02', 'Forno Woodfire Pizza', 'Spinach & Ricotta Bianca Pizza', 'Creamy garlic white base with wilted baby spinach, whipped ricotta, and nutmeg.', 439, 'veg', 4.6, '18 min', IMG.pizza3],
+  ['rest-02', 'Forno Woodfire Pizza', 'Pesto Genovese Veg Pizza', 'House basil pesto base topped with cherry tomatoes, pine nuts, and mozzarella.', 449, 'veg', 4.7, '17 min', IMG.pizza2],
+  ['rest-02', 'Forno Woodfire Pizza', 'Roasted Garlic & Caramelized Onion', 'Sweet slow-cooked onions, confit garlic cloves, thyme, and smoked provolone.', 419, 'veg', 4.5, '17 min', IMG.pizza3],
+  ['rest-02', 'Forno Woodfire Pizza', 'Sun-Dried Tomato & Olives Pizza', 'Tangy sun-dried tomatoes, black olives, capers, and buffalo mozzarella.', 429, 'veg', 4.6, '18 min', IMG.pizza2],
+  ['rest-02', 'Forno Woodfire Pizza', 'Smoked Chicken Alfredo Pizza', 'Velvety parmesan cream base with herb chicken, sweet corn, and cracked pepper.', 489, 'non-veg', 4.7, '19 min', IMG.pizza1],
+  ['rest-02', 'Forno Woodfire Pizza', 'Mediterranean Feta Veggie Pizza', 'Crumbled Greek feta, roasted zucchini, red onion, and oregano vinaigrette.', 459, 'veg', 4.6, '18 min', IMG.pizza2],
+  ['rest-02', 'Forno Woodfire Pizza', 'Prosciutto-Style Crispy Veg & Fig', 'Sweet fig jam, arugula, aged cheese, and balsamic glaze on woodfire dough.', 499, 'veg', 4.7, '19 min', IMG.pizza3],
+  ['rest-02', 'Forno Woodfire Pizza', 'Sicilian Thick Crust Square Pizza', 'Fluffy pan-baked square crust layered with robust tomato sauce and mozzarella.', 449, 'veg', 4.6, '20 min', IMG.pizza1],
+  ['rest-02', 'Forno Woodfire Pizza', 'Calabrian Chili Cheese Pizza', 'Melted mozzarella infused with fiery Calabrian chili paste and honey drizzle.', 469, 'veg', 4.7, '18 min', IMG.pizza3],
+  ['rest-02', 'Forno Woodfire Pizza', 'Italian Meatball Feast Pizza', 'Savory herb meatballs, rich marinara, roasted garlic, and double mozzarella.', 539, 'non-veg', 4.7, '20 min', IMG.pizza1],
+  ['rest-18', 'Midnight Pizza & Wings', 'Ultimate Veg Extravaganza Pizza', 'Crunchy peppers, mushrooms, onions, corn, olives, jalapeños, and extra cheese.', 419, 'veg', 4.6, '18 min', IMG.pizza2, true],
+  ['rest-18', 'Midnight Pizza & Wings', 'Mexican Green Wave Pizza', 'Zesty salsa sauce, spiced jalapeños, crisp capsicum, red onions, and cheddar.', 399, 'veg', 4.5, '18 min', IMG.pizza2],
+  ['rest-18', 'Midnight Pizza & Wings', 'Peppy Paneer & Red Paprika Pizza', 'Marinated paneer cubes, fiery red paprika, crisp onions, and mozzarella.', 429, 'veg', 4.7, '19 min', IMG.pizza2, true],
+  ['rest-18', 'Midnight Pizza & Wings', 'Cheesy Corn & Jalapeño Pizza', 'Golden sweet corn kernels, tangy jalapeños, and molten cheddar blend.', 349, 'veg', 4.5, '16 min', IMG.pizza3],
+  ['rest-18', 'Midnight Pizza & Wings', 'Classic Golden Corn Personal Pizza', 'Budget personal-size pan pizza topped generously with sweet corn and cheese.', 199, 'veg', 4.4, '14 min', IMG.pizza3],
+  ['rest-18', 'Midnight Pizza & Wings', 'Chicken Tikka Masala Pizza', 'Tandoor chicken tikka, rich makhani base, sliced onions, and fresh cilantro.', 459, 'non-veg', 4.8, '20 min', IMG.pizza1, true],
+  ['rest-18', 'Midnight Pizza & Wings', 'Butter Chicken Overload Pizza', 'Creamy spiced butter chicken gravy topped with shredded chicken and mozzarella.', 469, 'non-veg', 4.8, '20 min', IMG.pizza2],
+  ['rest-18', 'Midnight Pizza & Wings', 'Fiery Chicken Sausage Pizza', 'Spiced herb chicken sausage slices with black pepper and double cheese.', 419, 'non-veg', 4.5, '18 min', IMG.pizza1],
+  ['rest-18', 'Midnight Pizza & Wings', 'Hawaiian Sweet Pineapple Pizza', 'Smoked chicken, juicy pineapple chunks, and gooey mozzarella on tangy base.', 429, 'non-veg', 4.3, '18 min', IMG.pizza2],
+  ['rest-18', 'Midnight Pizza & Wings', 'Buffalo Ranch Chicken Pizza', 'Crispy hot buffalo chicken drizzled with cool herbed ranch sauce.', 469, 'non-veg', 4.7, '20 min', IMG.pizza1],
+  ['rest-18', 'Midnight Pizza & Wings', 'Thin Crust Pesto Chicken Pizza', 'Crisp cracker-thin crust layered with grilled chicken, pesto, and cherry tomato.', 449, 'non-veg', 4.6, '17 min', IMG.pizza2],
+  ['rest-18', 'Midnight Pizza & Wings', 'Loaded Garlic Paneer Thin Crust', 'Roasted garlic oil, spiced paneer, crisp peppers, and flaky chili cheese.', 419, 'veg', 4.6, '17 min', IMG.pizza3],
+  ['rest-18', 'Midnight Pizza & Wings', 'Triple Cheese Stuffed Crust Pizza', 'Signature thick crust oozing with mozzarella, cheddar, and parmesan.', 489, 'veg', 4.8, '20 min', IMG.pizza3, true],
+];
+
+const BURGER_SEEDS: readonly DishSeed[] = [
+  ['rest-03', 'Smash & Stack Burgers', 'Smoky Chipotle Chicken Burger', 'Flame-grilled chicken fillet with smoky chipotle mayo, crisp lettuce, and cheddar.', 269, 'non-veg', 4.7, '14 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Classic Crispy Veg Burger', 'Golden mixed-veggie patty layered with iceberg lettuce, tomato, and mayo.', 169, 'veg', 4.4, '12 min', IMG.burger2],
+  ['rest-03', 'Smash & Stack Burgers', 'Maharaja Double Veg Tower Burger', 'Two crisp herb potato patties, double cheese slice, jalapeños, and tangy sauce.', 249, 'veg', 4.6, '14 min', IMG.burger2, true],
+  ['rest-03', 'Smash & Stack Burgers', 'Fiery Tandoori Chicken Burger', 'Tandoor-spiced juicy patty with pickled onion rings and mint yogurt dressing.', 289, 'non-veg', 4.7, '15 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Butter Garlic Mushroom Burger', 'Crispy portobello mushroom cap topped with garlic herb butter and Swiss melt.', 279, 'veg', 4.6, '15 min', IMG.burger2],
+  ['rest-03', 'Smash & Stack Burgers', 'Jalapeño Cheese Bomb Burger', 'Molten cheese-stuffed patty crowned with pickled jalapeños and spicy salsa.', 319, 'veg', 4.8, '15 min', IMG.burger2, true],
+  ['rest-03', 'Smash & Stack Burgers', 'Crispy Fish Fillet Tartar Burger', 'Flaky golden fish fillet with crisp lettuce and zesty lemon-caper tartar sauce.', 299, 'non-veg', 4.6, '15 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Teriyaki Glazed Chicken Burger', 'Savory sweet soy-glazed chicken thigh with pineapple ring and sesame slaw.', 299, 'non-veg', 4.6, '16 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Cajun Spiced Crispy Chicken Burger', 'Crunchy Cajun-seasoned breast fillet with smoky comeback sauce and pickles.', 289, 'non-veg', 4.7, '15 min', IMG.burger2],
+  ['rest-03', 'Smash & Stack Burgers', 'Avocado Egg Brioche Burger', 'Fluffy folded egg, smashed avocado, cheddar melt, and pepper aioli.', 259, 'non-veg', 4.6, '13 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Classic Lamb Smash Burger', 'Seasoned minced lamb smashed crisp with caramelized onion and mint mayo.', 369, 'non-veg', 4.8, '17 min', IMG.burger1, true],
+  ['rest-03', 'Smash & Stack Burgers', 'Pesto Caprese Veggie Burger', 'Grilled tomato, fresh mozzarella, crisp spinach, and aromatic basil pesto.', 269, 'veg', 4.5, '14 min', IMG.burger2],
+  ['rest-03', 'Smash & Stack Burgers', 'Buffalo Hot Crunch Chicken Burger', 'Crispy fried chicken soaked in tangy buffalo sauce with cool blue-cheese dip.', 309, 'non-veg', 4.7, '16 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Sweet & Spicy Mango Habanero Burger', 'Grilled chicken patty drizzled in tropical mango-chili glaze and slaw.', 299, 'non-veg', 4.6, '15 min', IMG.burger2],
+  ['rest-03', 'Smash & Stack Burgers', 'Charcoal Bun Triple Melt Burger', 'Signature black charcoal brioche with double patty and molten cheddar.', 379, 'non-veg', 4.8, '17 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Crispy Falafel Mint Burger', 'Mediterranean herb chickpea patty with tahini hummus and pickled turnip.', 239, 'veg', 4.5, '14 min', IMG.burger2],
+  ['rest-03', 'Smash & Stack Burgers', 'Mini Chicken Sliders Trio', 'Three bite-sized cheesy chicken smash sliders served with house dip.', 329, 'non-veg', 4.7, '15 min', IMG.burger1],
+  ['rest-03', 'Smash & Stack Burgers', 'Mini Veg Cheese Sliders Trio', 'Three soft toasted sliders loaded with crisp herb patties and cheddar.', 279, 'veg', 4.5, '14 min', IMG.burger2],
+  ['rest-03', 'Smash & Stack Burgers', 'Ultimate Monster Double Stack', 'Triple-layer gourmet smash burger with double cheddar, pickles, and fries.', 429, 'non-veg', 4.9, '18 min', IMG.burger1, true],
+];
+
+const SUSHI_SEEDS: readonly DishSeed[] = [
+  ['rest-04', 'Sakura Sushi Bar', 'California Crab & Avocado Roll', 'Classic inside-out roll with crab stick, creamy avocado, cucumber, and tobiko.', 499, 'non-veg', 4.8, '18 min', IMG.sushi1, true],
+  ['rest-04', 'Sakura Sushi Bar', 'Spicy Tuna Crispy Maki Roll', 'Fresh minced tuna tossed in chili mayo rolled with crunchy tempura flakes.', 569, 'non-veg', 4.8, '18 min', IMG.sushi2, true],
+  ['rest-04', 'Sakura Sushi Bar', 'Philadelphia Cream Cheese Salmon Roll', 'Silky salmon, cool cream cheese, and cucumber wrapped in sesame rice.', 599, 'non-veg', 4.9, '20 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Tempura Prawn Rainbow Roll', 'Crisp fried prawn inside topped with avocado slices and unagi drizzle.', 619, 'non-veg', 4.8, '20 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Avocado Cucumber Kappa Maki', 'Light refreshing vegan maki rolls brushed lightly with toasted sesame oil.', 369, 'veg', 4.6, '14 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Truffle Shiitake Mushroom Roll', 'Braised shiitake mushrooms, crisp asparagus, and white truffle drizzle.', 469, 'veg', 4.7, '18 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Mango Cream Cheese Veg Roll', 'Sweet ripe mango ribbons paired with silky cream cheese and avocado.', 449, 'veg', 4.7, '16 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Edamame Truffle Hosomaki', 'Delicate petite sushi roll stuffed with seasoned edamame mash.', 399, 'veg', 4.5, '14 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Asparagus Tempura Crunch Roll', 'Golden battered asparagus spears rolled with spicy vegan mayo and sesame.', 459, 'veg', 4.7, '16 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Tuna Nigiri Classic (4 pcs)', 'Fresh ruby tuna slices hand-pressed over warm seasoned sushi rice.', 579, 'non-veg', 4.8, '16 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Torched Aburi Salmon Nigiri', 'Lightly flame-seared salmon topped with miso glaze and crisp scallion.', 669, 'non-veg', 4.9, '18 min', IMG.sushi1, true],
+  ['rest-04', 'Sakura Sushi Bar', 'Ebi Prawn Nigiri (4 pcs)', 'Poached sweet tiger prawn over vinegar-seasoned Koshihikari rice.', 549, 'non-veg', 4.7, '16 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Tamago Sweet Omelette Nigiri', 'Soft layered Japanese sweet egg omelette secured with nori ribbon.', 389, 'non-veg', 4.5, '14 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Salmon Sashimi Fresh Cuts (6 pcs)', 'Chilled thick-cut Atlantic salmon sashimi with fresh wasabi and shoyu.', 699, 'non-veg', 4.9, '14 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Tuna Sashimi Platter (6 pcs)', 'Clean-sliced line-caught tuna served on ice with daikon shreds.', 729, 'non-veg', 4.8, '14 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Volcano Baked Crab Roll', 'Warm baked spicy crab topping cascading over crisp cucumber sushi roll.', 629, 'non-veg', 4.8, '22 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Crispy Teriyaki Chicken Roll', 'Golden chicken strips glazed in sweet teriyaki wrapped with avocado.', 489, 'non-veg', 4.7, '18 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Kimchi Tofu Vegan Uramaki', 'Tangy fermented kimchi and seared tofu inside sesame-crusted rice.', 429, 'veg', 4.6, '16 min', IMG.sushi2],
+  ['rest-04', 'Sakura Sushi Bar', 'Pickled Radish Oshinko Maki', 'Crisp golden takuan pickled radish inside classic thin nori rolls.', 349, 'veg', 4.4, '14 min', IMG.sushi1],
+  ['rest-04', 'Sakura Sushi Bar', 'Chef Grand Veg Sushi Platter (16 pcs)', 'Assorted vegan maki, uramaki, and nigiri with pickled ginger and soy.', 949, 'veg', 4.8, '24 min', IMG.sushi2, true],
+  ['rest-04', 'Sakura Sushi Bar', 'Sakura Deluxe Party Boat (20 pcs)', 'Chef selection of salmon, tuna, prawn, and dragon crunch rolls.', 1299, 'non-veg', 4.9, '26 min', IMG.sushi1, true],
+  ['rest-04', 'Sakura Sushi Bar', 'Spicy Salmon Hand Roll (Temaki)', 'Crisp nori cone stuffed generously with spicy salmon, rice, and cucumber.', 419, 'non-veg', 4.7, '12 min', IMG.sushi2],
+];
+
+const SOUTH_INDIAN_SEEDS: readonly DishSeed[] = [
+  ['rest-05', 'Dakshin Spice House', 'Plain Golden Paper Dosa', 'Ultra-thin extra-crisp crepe served with coconut, tomato chutney, and sambar.', 129, 'veg', 4.6, '10 min', IMG.dosa],
+  ['rest-05', 'Dakshin Spice House', 'Mysore Butter Masala Dosa', 'Spread with fiery red garlic chutney and pure butter over spiced potato mash.', 179, 'veg', 4.8, '12 min', IMG.dosa, true],
+  ['rest-05', 'Dakshin Spice House', 'Cheese Onion Masala Dosa', 'Classic masala dosa loaded with melted cheddar and crisp shallots.', 199, 'veg', 4.7, '13 min', IMG.dosa],
+  ['rest-05', 'Dakshin Spice House', 'Open Butter Podi Dosa', 'Thick spongy open dosa dusted with aromatic lentil podi and ghee.', 169, 'veg', 4.8, '12 min', IMG.dosa],
+  ['rest-05', 'Dakshin Spice House', 'Set Dosa Trio with Saagu', 'Three fluffy soft fermented dosas served with spiced vegetable coconut saagu.', 149, 'veg', 4.7, '12 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Ragi Healthy Millet Dosa', 'Nutritious finger-millet crisp crepe paired with peanut chutney.', 159, 'veg', 4.6, '12 min', IMG.dosa],
+  ['rest-05', 'Dakshin Spice House', 'Steamed Mallige Idli (2 pcs)', 'Cloud-soft steamed rice cakes served hot with lentil sambar and chutney.', 99, 'veg', 4.7, '8 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Thatte Idli with Ghee & Podi', 'Giant fluffy plate idli topped with aromatic gunpowder and melted ghee.', 119, 'veg', 4.8, '9 min', IMG.idli, true],
+  ['rest-05', 'Dakshin Spice House', 'Crispy Medu Vada (2 pcs)', 'Golden lentil fritters with crisp shell, soft center, sambar, and chutney.', 109, 'veg', 4.7, '10 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Idli Vada Breakfast Combo', 'Two soft idlis paired with one crisp medu vada, sambar, and chutneys.', 139, 'veg', 4.8, '10 min', IMG.idli, true],
+  ['rest-05', 'Dakshin Spice House', 'Rava Idli with Cashew Tadka', 'Steamed semolina cake studded with curry leaves, mustard, and cashews.', 129, 'veg', 4.6, '10 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Onion Tomato Uttapam', 'Thick savory pancake topped with charred onions, juicy tomato, and cilantro.', 159, 'veg', 4.6, '12 min', IMG.dosa],
+  ['rest-05', 'Dakshin Spice House', 'Mixed Veg Cheese Uttapam', 'Fluffy rice pancake baked with carrots, capsicum, onions, and cheddar.', 179, 'veg', 4.5, '13 min', IMG.dosa],
+  ['rest-05', 'Dakshin Spice House', 'Khara Bath (Spicy Upma)', 'Warm semolina upma cooked with green peas, ghee, mustard, and chutney.', 99, 'veg', 4.6, '10 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Kesari Bath Sweet Halwa', 'Rich saffron-pineapple semolina dessert fragrant with cardamom and ghee.', 99, 'veg', 4.7, '8 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Chow Chow Bath Combo', 'Classic Bengaluru duo of spicy khara bath paired with sweet kesari bath.', 149, 'veg', 4.8, '10 min', IMG.idli, true],
+  ['rest-05', 'Dakshin Spice House', 'Bisi Bele Bath with Boondi', 'Hot comforting lentil-rice stew tossed with vegetables, tamarind, and crisp boondi.', 169, 'veg', 4.8, '12 min', IMG.thali],
+  ['rest-05', 'Dakshin Spice House', 'Curd Rice with Pomegranate', 'Cooling tempered yogurt rice finished with mustard, curry leaves, and pomegranate.', 139, 'veg', 4.6, '10 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Tangy South Indian Lemon Rice', 'Zesty turmeric rice tossed with roasted peanuts, chilies, and lemon juice.', 139, 'veg', 4.5, '10 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Tamarind Puliyogare Rice', 'Authentic temple-style spiced tamarind rice with crunchy peanut tadka.', 149, 'veg', 4.7, '10 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Ven Pongal with Ghee Cashews', 'Melt-in-mouth moong dal rice comfort dish scented with black pepper and cumin.', 159, 'veg', 4.7, '12 min', IMG.idli],
+  ['rest-05', 'Dakshin Spice House', 'Pesarattu Green Moong Dosa', 'Protein-rich Andhra lentil crepe served with fiery ginger chutney.', 169, 'veg', 4.6, '12 min', IMG.dosa],
+  ['rest-16', 'Coastal Curry House', 'Malabar Parotta & Egg Roast', 'Two flaky layered parottas served with thick spiced onion-tomato egg roast.', 249, 'non-veg', 4.8, '16 min', IMG.curry],
+  ['rest-16', 'Coastal Curry House', 'Chicken Chettinad Curry & Rice', 'Fiery peppercorn coconut curry paired with steamed aromatic rice.', 339, 'non-veg', 4.8, '20 min', IMG.seafood, true],
+  ['rest-16', 'Coastal Curry House', 'Neer Dosa & Chicken Ghee Roast', 'Soft lacy rice crepes served with fiery Mangalorean ghee-roast chicken.', 359, 'non-veg', 4.8, '20 min', IMG.dosa],
+  ['rest-16', 'Coastal Curry House', 'South Indian Deluxe Veg Meals', 'Traditional banana-leaf style meal with sambar, rasam, poriyal, curd, and sweet.', 249, 'veg', 4.7, '16 min', IMG.thali, true],
+];
+
+const HEALTHY_SEEDS: readonly DishSeed[] = [
+  ['rest-06', 'Green Bowl Co.', 'Kale & Roasted Beetroot Salad', 'Massaged baby kale, honey-roasted beets, toasted walnuts, goat cheese, and citrus.', 319, 'veg', 4.6, '12 min', IMG.salad],
+  ['rest-06', 'Green Bowl Co.', 'Classic Chicken Caesar Salad', 'Crisp romaine hearts, herb-grilled chicken, parmesan shavings, and light dressing.', 359, 'non-veg', 4.7, '12 min', IMG.salad, true],
+  ['rest-06', 'Green Bowl Co.', 'Teriyaki Tofu Buddha Bowl', 'Seared organic tofu, steamed edamame, purple cabbage, avocado, and brown rice.', 339, 'veg', 4.7, '14 min', IMG.healthy1, true],
+  ['rest-06', 'Green Bowl Co.', 'Protein Chickpea & Sweet Potato Bowl', 'Spiced crispy chickpeas, roasted sweet potato, spinach, and lemon-herb tahini.', 299, 'veg', 4.6, '13 min', IMG.healthy2],
+  ['rest-06', 'Green Bowl Co.', 'Peri-Peri Paneer Keto Bowl', 'Low-carb grilled paneer over sautéed zucchini, broccoli, olives, and pesto.', 369, 'veg', 4.7, '14 min', IMG.healthy1],
+  ['rest-06', 'Green Bowl Co.', 'Thai Peanut Crunch Salad', 'Shredded cabbage, carrots, bell peppers, edamame, and creamy lime-peanut dressing.', 309, 'veg', 4.6, '12 min', IMG.salad],
+  ['rest-06', 'Green Bowl Co.', 'Smoked Salmon Avocado Bowl', 'Omega-rich smoked salmon, brown rice, cucumber, edamame, and sesame dressing.', 469, 'non-veg', 4.8, '14 min', IMG.healthy1, true],
+  ['rest-06', 'Green Bowl Co.', 'Mexican Black Bean Burrito Bowl', 'Fiber-packed cilantro rice, black beans, corn salsa, guac, and jalapenos.', 329, 'veg', 4.6, '14 min', IMG.healthy2],
+  ['rest-06', 'Green Bowl Co.', 'Roast Broccoli & Quinoa Salad', 'Charred broccoli florets, fluffy tricolor quinoa, toasted almonds, and lemon oil.', 289, 'veg', 4.5, '12 min', IMG.salad],
+  ['rest-06', 'Green Bowl Co.', 'Egg White & Spinach Power Bowl', 'High-protein fluffy egg whites, roasted mushrooms, cherry tomatoes, and avocado.', 279, 'non-veg', 4.6, '12 min', IMG.healthy2],
+  ['rest-06', 'Green Bowl Co.', 'Sprouted Moong Chaat Salad', 'Crunchy sprouted green lentils tossed with pomegranate, cucumber, and lime.', 219, 'veg', 4.5, '10 min', IMG.salad],
+  ['rest-06', 'Green Bowl Co.', 'Greek Tzatziki Chicken Bowl', 'Grilled herb chicken, cucumber-mint yogurt dip, olives, and warm quinoa.', 379, 'non-veg', 4.7, '15 min', IMG.healthy1],
+  ['rest-06', 'Green Bowl Co.', 'Warm Roasted Pumpkin Soup', 'Velvety low-calorie roasted pumpkin and ginger soup with multigrain croutons.', 229, 'veg', 4.6, '12 min', IMG.healthy2],
+  ['rest-06', 'Green Bowl Co.', 'Clear Lemon Coriander Veg Soup', 'Light comforting broth brimming with crunchy veggies and fresh cilantro.', 189, 'veg', 4.4, '10 min', IMG.healthy2],
+  ['rest-06', 'Green Bowl Co.', 'High-Protein Peanut Butter Oats', 'Overnight rolled oats steeped in almond milk, chia seeds, banana, and peanut butter.', 249, 'veg', 4.7, '8 min', IMG.healthy1],
+  ['rest-06', 'Green Bowl Co.', 'Sourdough Avocado Toast (2 pcs)', 'Multigrain sourdough topped with smashed Hass avocado, chili flakes, and seeds.', 269, 'veg', 4.7, '10 min', IMG.sandwich],
+  ['rest-06', 'Green Bowl Co.', 'Zucchini Noodles Pesto Bowl', 'Fresh spiralized zoodles tossed lightly with basil pesto and cherry tomatoes.', 299, 'veg', 4.5, '12 min', IMG.healthy2],
+  ['rest-06', 'Green Bowl Co.', 'Grilled Prawns Citrus Salad', 'Seared garlic-lime prawns resting on mixed greens, mango, and avocado.', 429, 'non-veg', 4.8, '14 min', IMG.salad],
+  ['rest-06', 'Green Bowl Co.', 'Roasted Cauliflower Rice Bowl', 'Low-carb spiced cauliflower rice topped with paneer, herbs, and yogurt dip.', 319, 'veg', 4.5, '14 min', IMG.healthy1],
+  ['rest-06', 'Green Bowl Co.', 'Fresh Seasonal Fruit Bowl', 'Chilled watermelon, papaya, kiwi, grapes, and mint drizzled with honey-lime.', 199, 'veg', 4.7, '8 min', IMG.salad],
+  ['rest-06', 'Green Bowl Co.', 'Steamed Chicken & Broccoli Box', 'Lean gym-friendly meal prep box with seasoned chicken and steamed greens.', 349, 'non-veg', 4.6, '14 min', IMG.healthy2],
+  ['rest-06', 'Green Bowl Co.', 'Hummus Veggie Multigrain Wrap', 'Whole-wheat wrap packed with crunchy cucumber, carrots, lettuce, and hummus.', 239, 'veg', 4.5, '10 min', IMG.burrito],
+  ['rest-06', 'Green Bowl Co.', 'Lentil & Quinoa Harvest Stew', 'Hearty plant-protein stew with red lentils, spinach, and roasted garlic.', 289, 'veg', 4.6, '14 min', IMG.healthy1],
+  ['rest-06', 'Green Bowl Co.', 'Berry Chia Almond Parfait', 'Layered antioxidant chia pudding with Greek yogurt and granola crunch.', 259, 'veg', 4.8, '8 min', IMG.smoothie, true],
+];
+
+const MEXICAN_SEEDS: readonly DishSeed[] = [
+  ['rest-10', 'Taco Fiesta Kitchen', 'Roasted Veggie Soft Tacos (3 pcs)', 'Charred zucchini, peppers, corn, black beans, salsa verde, and cilantro.', 249, 'veg', 4.6, '14 min', IMG.tacos],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Spicy Peri-Peri Paneer Tacos', 'Crispy spiced paneer strips inside warm shells with crunchy slaw and lime.', 269, 'veg', 4.7, '14 min', IMG.tacos, true],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Birria-Style Slow Cooked Tacos', 'Savory pulled meat stuffed in crisp grilled tortillas with rich dipping broth.', 349, 'non-veg', 4.8, '18 min', IMG.tacos, true],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Grilled Fish Baja Tacos (3 pcs)', 'Beer-battered crisp fish with tangy cabbage slaw and chipotle crema.', 329, 'non-veg', 4.7, '16 min', IMG.tacos],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Hard Shell Crispy Bean Tacos', 'Crunchy golden taco shells layered with refried beans, cheddar, and lettuce.', 229, 'veg', 4.5, '12 min', IMG.tacos],
+  ['rest-10', 'Taco Fiesta Kitchen', 'BBQ Pulled Chicken Burrito', 'Huge wrapped tortilla packed with BBQ chicken, rice, corn, and sour cream.', 319, 'non-veg', 4.7, '16 min', IMG.burrito, true],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Double Cheese Chipotle Burrito', 'Toasted tortilla bursting with spiced rice, beans, queso, and chipotle salsa.', 289, 'veg', 4.6, '15 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Fiery Jalapeño Paneer Burrito', 'Smoky grilled paneer with Mexican rice, pickled jalapeños, and pico.', 299, 'veg', 4.6, '15 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Grilled Chicken Fajita Burrito', 'Sizzling spiced chicken strips with blistered onions, peppers, and guacamole.', 329, 'non-veg', 4.7, '16 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Chicken Enchiladas Verdes', 'Baked stuffed tortillas smothered in tangy tomatillo green sauce and cheese.', 359, 'non-veg', 4.7, '20 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Black Bean Cheese Enchiladas', 'Comforting baked corn tortillas drenched in smoky red enchilada sauce.', 309, 'veg', 4.6, '18 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Loaded Chicken Cheese Quesadilla', 'Crisp toasted tortilla melted full of grilled chicken, corn, and cheddar.', 299, 'non-veg', 4.7, '14 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Spinach Mushroom Quesadilla', 'Garlic-sautéed mushrooms, spinach, and Oaxaca cheese with salsa dip.', 269, 'veg', 4.5, '13 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Supreme Loaded Nachos Platter', 'Mountain of tortilla chips topped with queso, beans, jalapeños, and guac.', 279, 'veg', 4.8, '12 min', IMG.fries, true],
+  ['rest-10', 'Taco Fiesta Kitchen', 'BBQ Chicken Nachos Grande', 'Crispy corn chips crowned with smoky chicken, sour cream, and pico.', 329, 'non-veg', 4.7, '14 min', IMG.fries],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Mexican Street Corn (Elote)', 'Charred sweet corn tossed in lime, chili powder, cilantro, and creamy queso.', 179, 'veg', 4.6, '10 min', IMG.tacos],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Fresh Guacamole & Totopos Chips', 'Hand-smashed Hass avocado dip with lime, tomatoes, and warm salted chips.', 219, 'veg', 4.7, '8 min', IMG.fries],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Cilantro Lime Chicken Rice Bowl', 'Healthy Mexican bowl with grilled chicken, black beans, salsa, and corn.', 319, 'non-veg', 4.7, '14 min', IMG.healthy1],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Crispy Veg Chimichanga', 'Golden deep-fried burrito stuffed with spiced veggies, rice, and cheese.', 289, 'veg', 4.6, '16 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Spicy Chicken Chimichanga', 'Crisp fried chicken burrito served with guacamole and sour cream.', 329, 'non-veg', 4.7, '16 min', IMG.burrito],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Smoky Chipotle Chicken Taquitos', 'Rolled crisp tortillas stuffed with shredded chicken and salsa crema.', 249, 'non-veg', 4.6, '14 min', IMG.tacos],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Fiesta Family Taco Box (10 pcs)', 'Sharing box of assorted chicken, paneer, and veggie tacos with 4 dips.', 799, 'non-veg', 4.8, '22 min', IMG.tacos, true],
+  ['rest-10', 'Taco Fiesta Kitchen', 'Cinnamon Sugar Churros & Chocolate', 'Warm crisp fried pastry sticks dusted in cinnamon with dark chocolate dip.', 199, 'veg', 4.8, '10 min', IMG.donut],
+];
+
+const CHINESE_SEEDS: readonly DishSeed[] = [
+  ['rest-11', 'Beijing Wok Express', 'Classic Veg Steamed Momos (8 pcs)', 'Delicate thin wrappers stuffed with spiced cabbage, carrots, and herbs.', 169, 'veg', 4.6, '12 min', IMG.momos, true],
+  ['rest-11', 'Beijing Wok Express', 'Crispy Kurkure Veg Momos (6 pcs)', 'Crunchy cornflake-coated fried momos served with spicy mayo and red dip.', 209, 'veg', 4.7, '14 min', IMG.momos, true],
+  ['rest-11', 'Beijing Wok Express', 'Kurkure Chicken Momos (6 pcs)', 'Extra-crispy golden chicken momos paired with fiery garlic-chili chutney.', 239, 'non-veg', 4.8, '15 min', IMG.momos],
+  ['rest-11', 'Beijing Wok Express', 'Tandoori Malai Chicken Momos', 'Creamy cashew-spiced momos lightly roasted in a clay tandoor.', 259, 'non-veg', 4.7, '16 min', IMG.momos],
+  ['rest-11', 'Beijing Wok Express', 'Pan-Fried Soy Garlic Momos', 'Crisp-bottomed dumplings glazed in savory ginger-soy garlic sauce.', 219, 'veg', 4.6, '14 min', IMG.momos],
+  ['rest-11', 'Beijing Wok Express', 'Veg Manchurian Dry Balls', 'Crisp veggie dumplings tossed in tangy soy, ginger, garlic, and spring onion.', 229, 'veg', 4.6, '14 min', IMG.noodles, true],
+  ['rest-11', 'Beijing Wok Express', 'Veg Manchurian Gravy Bowl', 'Classic Indo-Chinese veggie balls simmered in rich thick garlic-soy gravy.', 249, 'veg', 4.6, '15 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Crispy Chili Paneer Dry', 'Wok-tossed cottage cheese cubes with bell peppers, green chilies, and soy.', 269, 'veg', 4.8, '15 min', IMG.noodles, true],
+  ['rest-11', 'Beijing Wok Express', 'Chili Paneer Gravy Combo', 'Served hot with half portion of aromatic burnt-garlic veg fried rice.', 299, 'veg', 4.7, '16 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Dragon Chicken Dry', 'Crisp shredded chicken ribbons glazed in fiery sweet red chili sauce.', 299, 'non-veg', 4.8, '16 min', IMG.noodles, true],
+  ['rest-11', 'Beijing Wok Express', 'Classic Chili Chicken Dry', 'Boneless chicken cubes wok-tossed with onions, capsicum, and soy glaze.', 289, 'non-veg', 4.7, '16 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Honey Chili Crispy Potatoes', 'Golden potato strips tossed in sticky sesame-honey red chili glaze.', 219, 'veg', 4.7, '13 min', IMG.fries, true],
+  ['rest-11', 'Beijing Wok Express', 'Crispy Veg Spring Rolls (6 pcs)', 'Flaky golden rolls filled with spiced glass noodles and crunchy veggies.', 199, 'veg', 4.6, '12 min', IMG.momos],
+  ['rest-11', 'Beijing Wok Express', 'Chicken Spring Rolls (6 pcs)', 'Crisp savory rolls stuffed with minced chicken, cabbage, and soy.', 229, 'non-veg', 4.6, '14 min', IMG.momos],
+  ['rest-11', 'Beijing Wok Express', 'Classic Veg Fried Rice', 'Fluffy long-grain rice wok-tossed with carrots, peas, beans, and light soy.', 209, 'veg', 4.5, '12 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Burnt Garlic Veg Fried Rice', 'Aromatic toasted garlic chips folded into crisp high-flame wok rice.', 229, 'veg', 4.7, '13 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Schezwan Chicken Fried Rice', 'Fiery homemade Schezwan chili paste tossed with chicken and egg rice.', 269, 'non-veg', 4.7, '15 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Triple Schezwan Combo Rice', 'Layered fried rice, crisp noodles, and spicy Manchurian gravy.', 309, 'veg', 4.8, '18 min', IMG.noodles, true],
+  ['rest-11', 'Beijing Wok Express', 'Classic Egg Fried Rice', 'Savory scrambled egg folded into fluffy soy-seasoned basmati wok rice.', 229, 'non-veg', 4.5, '13 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Chicken Hakka Noodles', 'Tender chicken strips tossed with springy noodles, cabbage, and scallions.', 259, 'non-veg', 4.7, '15 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Egg Chili Garlic Noodles', 'Fiery toasted garlic noodles ribboned with fluffy seasoned egg.', 239, 'non-veg', 4.5, '14 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Singapore Curry Veg Noodles', 'Vibrant mildly spiced yellow curry noodles packed with crisp vegetables.', 249, 'veg', 4.5, '14 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Hot & Sour Veg Soup', 'Zesty peppery broth loaded with mushrooms, bamboo shoots, and tofu.', 159, 'veg', 4.5, '10 min', IMG.ramen],
+  ['rest-11', 'Beijing Wok Express', 'Manchow Chicken Soup with Noodles', 'Bold garlic-soy soup crowned with crispy golden fried noodles.', 189, 'non-veg', 4.7, '12 min', IMG.ramen],
+  ['rest-11', 'Beijing Wok Express', 'Sweet Corn Veg Soup', 'Warm comforting velvety sweet corn broth finished with white pepper.', 149, 'veg', 4.4, '10 min', IMG.ramen],
+  ['rest-11', 'Beijing Wok Express', 'Kung Pao Chicken Bowl', 'Diced chicken tossed with roasted peanuts, dried red chilies, and rice.', 309, 'non-veg', 4.7, '16 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Kung Pao Tofu & Veggies', 'Seared tofu cubes glazed in sweet-savory soy with crunchy cashews.', 279, 'veg', 4.6, '15 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Black Pepper Beef-Style Mushroom', 'Meaty oyster mushrooms coated in bold cracked black pepper sauce.', 289, 'veg', 4.6, '16 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Lemon Pepper Crispy Chicken', 'Tangy citrus-glazed crunchy chicken bites topped with sesame.', 299, 'non-veg', 4.6, '15 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Szechuan Chili Garlic Prawns', 'Succulent tiger prawns wok-fried in fiery red chili-garlic oil.', 399, 'non-veg', 4.8, '18 min', IMG.seafood],
+  ['rest-11', 'Beijing Wok Express', 'Crispy Baby Corn Salt & Pepper', 'Crunchy battered baby corn tossed with chilies, spring onion, and pepper.', 229, 'veg', 4.6, '13 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Gobhi Manchurian Classic Dry', 'Crispy cauliflower florets glazed in garlicky Indo-Chinese sauce.', 219, 'veg', 4.7, '14 min', IMG.noodles],
+  ['rest-11', 'Beijing Wok Express', 'Chinese Wok Family Feast', 'Hakka noodles, fried rice, chili paneer, veg manchurian, and spring rolls.', 899, 'veg', 4.8, '24 min', IMG.noodles, true],
+  ['rest-11', 'Beijing Wok Express', 'Beijing Chicken Combo Box', 'Schezwan rice, chili chicken gravy, 4 momos, and sweet corn soup.', 429, 'non-veg', 4.8, '20 min', IMG.noodles],
+];
+
+const STREET_FOOD_SEEDS: readonly DishSeed[] = [
+  ['rest-13', 'Chai & Chaat Corner', 'Punjabi Crispy Samosa (2 pcs)', 'Flaky golden pastry stuffed with spiced potatoes, green peas, and chutney.', 59, 'veg', 4.8, '8 min', IMG.chaat, true],
+  ['rest-13', 'Chai & Chaat Corner', 'Sev Puri Tangy Chaat (6 pcs)', 'Crisp flat puris layered with potato, chutneys, onions, and generous sev.', 99, 'veg', 4.7, '8 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Raj Kachori Royal Chaat', 'Giant crisp shell packed with bhalla, sprouts, curd, chutneys, and pomegranate.', 159, 'veg', 4.8, '10 min', IMG.chaat, true],
+  ['rest-13', 'Chai & Chaat Corner', 'Papdi Dahi Bhalla Chaat', 'Soft lentil dumplings and crisp papdi drowned in chilled sweet curd.', 139, 'veg', 4.8, '10 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Ragda Patties Mumbai Style', 'Golden potato tikkis smothered in warm spiced white pea ragda curry.', 139, 'veg', 4.6, '12 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Cheese Burst Butter Pav Bhaji', 'Classic Mumbai pav bhaji crowned with molten grated cheddar and butter.', 199, 'veg', 4.8, '13 min', IMG.chaat, true],
+  ['rest-13', 'Chai & Chaat Corner', 'Cheese Grilled Vada Pav (2 pcs)', 'Crispy Mumbai vada pav toasted golden with melted cheese and garlic chutney.', 149, 'veg', 4.7, '11 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Kutchi Dabeli (2 pcs)', 'Sweet-spicy spiced potato pav filled with roasted masala peanuts and sev.', 119, 'veg', 4.7, '10 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Mirchi Bajji Street Plate (4 pcs)', 'Stuffed green chili fritters fried crisp and served with tangy chutney.', 109, 'veg', 4.6, '10 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Onion Pakoda & Masala Chai', 'Crunchy spiced onion fritters paired with hot ginger cardamom chai.', 129, 'veg', 4.8, '10 min', IMG.chaat, true],
+  ['rest-13', 'Chai & Chaat Corner', 'Crispy Corn Bhel Cup', 'Golden steamed sweet corn tossed with chaat masala, lime, and chili.', 99, 'veg', 4.5, '8 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Kolkata Jhal Muri Mix', 'Fiery mustard-oil puffed rice snack with coconut bits, peanuts, and chilies.', 89, 'veg', 4.6, '8 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Punjabi Aloo Paratha & Curd', 'Whole-wheat buttered flatbread stuffed with spiced potato and mango pickle.', 139, 'veg', 4.7, '14 min', IMG.curry],
+  ['rest-13', 'Chai & Chaat Corner', 'Paneer Stuffed Paratha Combo', 'Flaky tandoor paratha packed with spiced paneer, butter, and thick curd.', 169, 'veg', 4.7, '14 min', IMG.curry],
+  ['rest-13', 'Chai & Chaat Corner', 'Bedmi Puri & Aloo Sabzi', 'Crisp spiced urad dal puris paired with tangy hing-potato street curry.', 149, 'veg', 4.6, '12 min', IMG.curry],
+  ['rest-13', 'Chai & Chaat Corner', 'Pyaz Kachori with Tamarind Dip', 'Rajasthani flaky pastry stuffed with spiced caramelized onions.', 89, 'veg', 4.7, '10 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Dal Kachori Chaat Bowl', 'Crushed crispy dal kachori topped with chutneys, yogurt, and onions.', 119, 'veg', 4.6, '10 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Bread Pakoda Stuffed Paneer (2 pcs)', 'Deep-fried golden gram-flour sandwich stuffed with paneer and green chutney.', 129, 'veg', 4.6, '10 min', IMG.sandwich],
+  ['rest-13', 'Chai & Chaat Corner', 'Kolkata Chicken Kathi Roll', 'Flaky paratha wrapped around spiced charred chicken, egg, and lime onions.', 189, 'non-veg', 4.8, '14 min', IMG.burrito, true],
+  ['rest-13', 'Chai & Chaat Corner', 'Double Egg Roll Street Style', 'Crispy laccha paratha lined with double egg, crunchy onions, and chili sauce.', 139, 'non-veg', 4.7, '12 min', IMG.burrito],
+  ['rest-13', 'Chai & Chaat Corner', 'Paneer Tikka Frankie Roll', 'Soft toasted wrap packed with smoky paneer, mint chutney, and chaat masala.', 169, 'veg', 4.7, '12 min', IMG.burrito],
+  ['rest-13', 'Chai & Chaat Corner', 'Cheesy Veg Frankie Wrap', 'Spiced potato cutlet wrapped with coleslaw, cheddar, and tangy sauces.', 129, 'veg', 4.5, '10 min', IMG.burrito],
+  ['rest-13', 'Chai & Chaat Corner', 'Cheese Corn Masala Maggi', 'Comforting street Maggi overloaded with sweet corn, butter, and melted cheese.', 149, 'veg', 4.7, '10 min', IMG.noodles],
+  ['rest-13', 'Chai & Chaat Corner', 'Double Egg Masala Maggi', 'Hot spiced noodles tossed with scrambled masala egg and coriander.', 139, 'non-veg', 4.6, '10 min', IMG.noodles],
+  ['rest-13', 'Chai & Chaat Corner', 'Street Bun Maska & Irani Chai', 'Soft sweet toasted bun slathered in thick butter with aromatic Irani tea.', 99, 'veg', 4.8, '8 min', IMG.coffee, true],
+  ['rest-13', 'Chai & Chaat Corner', 'Tawa Pulao Mumbai Style', 'Buttery spiced street rice tossed on a griddle with pav bhaji masala and peas.', 179, 'veg', 4.7, '14 min', IMG.biryani],
+  ['rest-13', 'Chai & Chaat Corner', 'Cheese Tawa Pulao', 'Rich buttered Mumbai street pulao topped generously with grated cheddar.', 199, 'veg', 4.7, '14 min', IMG.biryani],
+  ['rest-13', 'Chai & Chaat Corner', 'Gobi 65 Crispy Street Plate', 'Fiery South Indian battered cauliflower tossed with curry leaves and chilies.', 159, 'veg', 4.6, '12 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Punugulu Andhra Street Bites', 'Crisp fermented rice-lentil fritters paired with fiery ginger chutney.', 109, 'veg', 4.6, '10 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Maddur Vada Crisp Snack (3 pcs)', 'Crunchy Karnataka-style onion-semolina patties served with coconut chutney.', 109, 'veg', 4.7, '10 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Aloo Chana Chaat Tangy Cup', 'Boiled chickpeas and spiced potatoes tossed with lime, onion, and masala.', 99, 'veg', 4.5, '8 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Masala Peanuts Bar Snack', 'Crunchy roasted peanuts mixed with diced onions, tomato, lime, and chili.', 79, 'veg', 4.5, '6 min', IMG.chaat],
+  ['rest-13', 'Chai & Chaat Corner', 'Crispy French Fries Chaat', 'Golden street fries dressed in tangy tamarind, mint chutney, and sev.', 129, 'veg', 4.6, '10 min', IMG.fries],
+  ['rest-13', 'Chai & Chaat Corner', 'Evening Chaat Party Box', 'Assorted samosas, pani puri, sev puri, bhel, and 4 chutneys for sharing.', 499, 'veg', 4.9, '18 min', IMG.chaat, true],
+];
+
+const ASIAN_BOWLS_SEEDS: readonly DishSeed[] = [
+  ['rest-07', 'Noodle Republic', 'Spicy Korean Kimchi Ramen', 'Bold fermented kimchi broth with chewy noodles, soft egg, and tofu cubes.', 359, 'veg', 4.7, '16 min', IMG.ramen, true],
+  ['rest-07', 'Noodle Republic', 'Black Garlic Shoyu Ramen', 'Savory soy broth infused with roasted black garlic oil, scallions, and egg.', 389, 'non-veg', 4.8, '18 min', IMG.ramen],
+  ['rest-07', 'Noodle Republic', 'Creamy Peanut Tofu Noodle Bowl', 'Warm wheat noodles bathed in nutty chili-peanut dressing and bok choy.', 329, 'veg', 4.6, '16 min', IMG.ramen],
+  ['rest-07', 'Noodle Republic', 'Vietnamese Chicken Pho Bowl', 'Aromatic star-anise clear broth with rice noodles, herbs, lime, and bean sprouts.', 379, 'non-veg', 4.8, '18 min', IMG.ramen, true],
+  ['rest-07', 'Noodle Republic', 'Vegan Mushroom Pho Bowl', 'Fragrant cinnamon-ginger broth packed with shiitake mushrooms and rice noodles.', 339, 'veg', 4.6, '16 min', IMG.ramen],
+  ['rest-07', 'Noodle Republic', 'Japanese Katsu Curry Rice Bowl', 'Crispy golden chicken cutlet over steamed rice drenched in rich curry.', 419, 'non-veg', 4.8, '20 min', IMG.thai, true],
+  ['rest-07', 'Noodle Republic', 'Crispy Tofu Katsu Curry Bowl', 'Crunchy panko-crusted tofu served with velvety Japanese vegetable curry.', 369, 'veg', 4.7, '18 min', IMG.thai],
+  ['rest-07', 'Noodle Republic', 'Korean Bibimbap Rice Bowl', 'Warm rice crowned with seasoned veggies, gochujang sauce, sesame, and egg.', 389, 'non-veg', 4.8, '18 min', IMG.healthy1],
+  ['rest-14', 'Bangkok Street Thai', 'Thai Red Curry Veg & Rice', 'Fragrant coconut red curry simmered with bamboo shoots, basil, and veggies.', 379, 'veg', 4.7, '18 min', IMG.thai],
+  ['rest-14', 'Bangkok Street Thai', 'Thai Massaman Potato Curry Bowl', 'Rich mildly spiced peanut-coconut curry served with warm jasmine rice.', 389, 'veg', 4.7, '20 min', IMG.thai],
+  ['rest-14', 'Bangkok Street Thai', 'Vegetarian Pad Thai Noodles', 'Flat rice noodles tossed in sweet-tangy tamarind glaze with tofu and peanuts.', 339, 'veg', 4.7, '16 min', IMG.padthai, true],
+  ['rest-14', 'Bangkok Street Thai', 'Prawn Pad Thai Street Bowl', 'Stir-fried rice noodles with juicy prawns, bean sprouts, lime, and egg.', 429, 'non-veg', 4.8, '18 min', IMG.padthai],
+  ['rest-14', 'Bangkok Street Thai', 'Pad See Ew Soy Noodle Bowl', 'Wide flat noodles charred in sweet dark soy with crisp Chinese broccoli.', 359, 'veg', 4.6, '16 min', IMG.padthai],
+  ['rest-14', 'Bangkok Street Thai', 'Tom Yum Lemongrass Soup Bowl', 'Hot and sour Thai broth with kaffir lime, mushrooms, galangal, and noodles.', 329, 'veg', 4.7, '15 min', IMG.ramen],
+  ['rest-14', 'Bangkok Street Thai', 'Basil Chili Chicken Rice Bowl', 'Authentic Pad Kra Pao minced chicken stir-fry with crispy fried egg.', 369, 'non-veg', 4.8, '16 min', IMG.thai, true],
+  ['rest-14', 'Bangkok Street Thai', 'Indonesian Nasi Goreng Bowl', 'Smoky sweet-soy fried rice topped with satay skewer and sunny egg.', 379, 'non-veg', 4.7, '18 min', IMG.padthai],
+];
+
+const DESSERT_SEEDS: readonly DishSeed[] = [
+  ['rest-09', 'Crème & Crumb Bakery', 'Red Velvet Cream Cheese Cake', 'Moist crimson sponge layered with silky tangy cream cheese frosting.', 239, 'veg', 4.8, '8 min', IMG.cake, true],
+  ['rest-09', 'Crème & Crumb Bakery', 'Classic New York Baked Cheesecake', 'Ultra-rich vanilla bean cheesecake over golden buttery biscuit crust.', 279, 'veg', 4.9, '10 min', IMG.cake, true],
+  ['rest-09', 'Crème & Crumb Bakery', 'Blueberry Compote Cheesecake', 'Creamy chilled cheesecake crowned with tangy wild blueberry glaze.', 289, 'veg', 4.8, '10 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Lotus Biscoff Caramel Cheesecake', 'Spiced cookie butter cheesecake topped with melted Biscoff spread.', 309, 'veg', 4.9, '10 min', IMG.cake, true],
+  ['rest-09', 'Crème & Crumb Bakery', 'Italian Espresso Tiramisu Jar', 'Layered coffee-soaked sponge folded in whipped mascarpone cream and cocoa.', 269, 'veg', 4.8, '8 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Warm Choco Lava Cake', 'Soft chocolate cake hiding a molten Belgian dark chocolate center.', 149, 'veg', 4.9, '10 min', IMG.cake, true],
+  ['rest-09', 'Crème & Crumb Bakery', 'Walnut Fudge Brownie Square', 'Chewy intensely chocolatey brownie packed with toasted California walnuts.', 179, 'veg', 4.7, '8 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Nutella Stuffed Brownie Bomb', 'Dense dark cocoa brownie oozing with warm hazelnut Nutella filling.', 199, 'veg', 4.8, '8 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Salted Caramel Glazed Donut', 'Fluffy brioche ring dipped in golden caramel glaze and sea salt flakes.', 119, 'veg', 4.7, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Belgian Dark Chocolate Donut', 'Soft yeast donut blanketed in silky 70% dark chocolate ganache.', 129, 'veg', 4.8, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Strawberry Sprinkles Donut', 'Bright berry glaze topped with playful rainbow sugar sprinkles.', 109, 'veg', 4.6, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Classic Vanilla Glazed Donut', 'Light airy ring glazed in pure Madagascar vanilla bean icing.', 99, 'veg', 4.6, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Triple Chocolate Waffle', 'Crisp Belgian waffle drenched in milk, dark, and white chocolate sauces.', 229, 'veg', 4.8, '12 min', IMG.donut, true],
+  ['rest-09', 'Crème & Crumb Bakery', 'Nutella Banana Crunch Waffle', 'Warm golden waffle topped with Nutella, sliced banana, and nuts.', 239, 'veg', 4.8, '12 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Blueberry Cream Cheese Waffle', 'Fluffy waffle folded with whipped cream cheese and berry compote.', 249, 'veg', 4.7, '12 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Classic Butter Croissant', 'Flaky 27-layer French pastry baked fresh every morning to golden crisp.', 139, 'veg', 4.7, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Pain au Chocolat', 'Buttery laminated pastry wrapped around two batons of dark chocolate.', 169, 'veg', 4.8, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Warm Cinnamon Roll with Icing', 'Soft swirled dough fragrant with cinnamon topped in cream cheese glaze.', 179, 'veg', 4.7, '8 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'French Macarons Gift Box (6 pcs)', 'Delicate almond meringue shells filled with pistachio, rose, and cocoa.', 389, 'veg', 4.8, '8 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Classic Black Forest Pastry', 'Chocolate sponge layered with whipped cream and juicy sour cherries.', 159, 'veg', 4.6, '8 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Fresh Mango Cream Pastry', 'Airy vanilla sponge layered with seasonal Alphonso mango mousse.', 169, 'veg', 4.7, '8 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Warm Gulab Jamun (3 pcs)', 'Soft golden khoya dumplings soaked in warm cardamom-rose sugar syrup.', 119, 'veg', 4.8, '8 min', IMG.chaat, true],
+  ['rest-09', 'Crème & Crumb Bakery', 'Saffron Rasmalai Bowl (2 pcs)', 'Tender paneer discs resting in chilled pistachio-saffron sweet milk.', 159, 'veg', 4.8, '8 min', IMG.chaat],
+  ['rest-09', 'Crème & Crumb Bakery', 'Gajar Ka Halwa with Nuts', 'Slow-cooked red carrot pudding rich with ghee, khoya, and almonds.', 149, 'veg', 4.7, '10 min', IMG.thali],
+  ['rest-09', 'Crème & Crumb Bakery', 'Shahi Tukda Rabri', 'Crisp ghee-toasted bread soaked in syrup and crowned with thick rabri.', 169, 'veg', 4.7, '10 min', IMG.thali],
+  ['rest-09', 'Crème & Crumb Bakery', 'Double Scoop Belgian Choco Gelato', 'Rich smooth Italian-style dark chocolate gelato packed chilled.', 189, 'veg', 4.8, '6 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Salted Caramel Ice Cream Tub', 'Small-batch creamy custard swirled with ribbons of toasted caramel.', 249, 'veg', 4.7, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Chocolate Chip Cookies Box (4 pcs)', 'Chewy golden cookies studded with generous semi-sweet cocoa chunks.', 189, 'veg', 4.7, '6 min', IMG.donut],
+  ['rest-09', 'Crème & Crumb Bakery', 'Banoffee Pie Slice', 'Layered biscuit crust, sticky toffee dulce, banana, and whipped cream.', 219, 'veg', 4.8, '8 min', IMG.cake],
+  ['rest-09', 'Crème & Crumb Bakery', 'Hazelnut Ferrero Truffle Cake (500g)', 'Celebration half-kg cake frosted in rich crispy hazelnut chocolate.', 749, 'veg', 4.9, '15 min', IMG.cake, true],
+  ['rest-09', 'Crème & Crumb Bakery', 'Classic Pineapple Celebration Cake (500g)', 'Light nostalgic cream cake layered with juicy pineapple tidbits.', 599, 'veg', 4.6, '15 min', IMG.cake],
+];
+
+const BEVERAGE_SEEDS: readonly DishSeed[] = [
+  ['rest-17', 'Urban Juice & Smoothies', 'Alphonso Mango Lassi', 'Thick chilled yogurt drink blended smooth with sweet ripe mango pulp.', 149, 'veg', 4.8, '6 min', IMG.smoothie, true],
+  ['rest-17', 'Urban Juice & Smoothies', 'Punjabi Sweet Malai Lassi', 'Rich hand-churned curd topped with thick malai cream and pistachios.', 129, 'veg', 4.8, '6 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Rose Falooda Kulfi Glass', 'Chilled rose milk layered with basil seeds, vermicelli, and creamy kulfi.', 179, 'veg', 4.8, '8 min', IMG.smoothie, true],
+  ['rest-17', 'Urban Juice & Smoothies', 'Cold-Pressed Valencia Orange Juice', '100% pure freshly squeezed oranges with zero added sugar or water.', 159, 'veg', 4.8, '6 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Chilled Watermelon Mint Cooler', 'Refreshing pressed watermelon juice balanced with crisp mint and lime.', 119, 'veg', 4.6, '6 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Fresh Pineapple Ginger Zing', 'Vibrant cold-pressed pineapple infused with a crisp hint of ginger.', 139, 'veg', 4.6, '6 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'ABC Detox Glow Juice', 'Cold-pressed apple, beetroot, and carrot packed with natural vitamins.', 169, 'veg', 4.7, '8 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Green Spinach Cucumber Juice', 'Hydrating crisp cucumber, spinach, green apple, and squeezed lemon.', 159, 'veg', 4.6, '8 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Belgian Chocolate Milkshake', 'Thick creamy ice-cream shake blended with real dark cocoa ganache.', 189, 'veg', 4.8, '8 min', IMG.smoothie, true],
+  ['rest-17', 'Urban Juice & Smoothies', 'Oreo Crumble Thick Shake', 'Rich vanilla milkshake spun with crunchy chocolate sandwich cookies.', 189, 'veg', 4.8, '8 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Strawberry Cheesecake Shake', 'Sweet berry puree blended smoothly with cream cheese and vanilla.', 199, 'veg', 4.7, '8 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Lotus Biscoff Caramel Shake', 'Decadent spiced cookie-butter thick shake topped with biscuit crumble.', 219, 'veg', 4.9, '8 min', IMG.smoothie, true],
+  ['rest-17', 'Urban Juice & Smoothies', 'Banana Peanut Butter Protein Shake', '24g protein shake crafted with whey, banana, oats, and almond milk.', 229, 'veg', 4.8, '8 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Hazelnut Cold Coffee Frappe', 'Frosty blended espresso with roasted hazelnut syrup and milk foam.', 179, 'veg', 4.7, '6 min', IMG.coffee],
+  ['rest-17', 'Urban Juice & Smoothies', 'South Indian Filter Coffee Flask', 'Strong brass-drip Chikmagalur decoction frothed with hot milk (serves 2).', 139, 'veg', 4.9, '8 min', IMG.coffee, true],
+  ['rest-17', 'Urban Juice & Smoothies', 'Classic Iced Americano', 'Double shot freshly pulled espresso poured crisp over filtered ice.', 129, 'veg', 4.6, '5 min', IMG.coffee],
+  ['rest-17', 'Urban Juice & Smoothies', 'Iced Vanilla Bean Latte', 'Smooth espresso over chilled milk sweetened with natural vanilla syrup.', 169, 'veg', 4.7, '6 min', IMG.coffee],
+  ['rest-17', 'Urban Juice & Smoothies', 'Matcha Green Tea Iced Latte', 'Ceremonial Japanese green tea whisked creamy over oat milk and ice.', 199, 'veg', 4.7, '6 min', IMG.coffee],
+  ['rest-17', 'Urban Juice & Smoothies', 'Hot Belgian Drinking Chocolate', 'Silky thick melted dark chocolate topped with mini marshmallows.', 189, 'veg', 4.8, '8 min', IMG.coffee],
+  ['rest-17', 'Urban Juice & Smoothies', 'Fresh Mint Virgin Mojito', 'Sparkling soda muddled with fresh mint leaves, lime wedges, and cane sugar.', 119, 'veg', 4.6, '6 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Blue Lagoon Citrus Fizz', 'Cool tangy citrus mocktail topped with crisp sparkling soda.', 129, 'veg', 4.5, '6 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Peach Iced Tea Cooler', 'Brewed black tea chilled with sweet orchard peach nectar and lemon.', 119, 'veg', 4.6, '6 min', IMG.coffee],
+  ['rest-17', 'Urban Juice & Smoothies', 'Lemon Iced Tea Classic', 'Crisp brisk iced tea brightened with squeezed fresh lemon juice.', 109, 'veg', 4.5, '6 min', IMG.coffee],
+  ['rest-17', 'Urban Juice & Smoothies', 'Masala Shikanji Lemonade', 'Traditional spiced cumin-black salt fresh lime cooler.', 89, 'veg', 4.7, '5 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Kokum Coastal Cooler', 'Tangy sweet Konkan kokum fruit infusion with roasted cumin.', 99, 'veg', 4.6, '5 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Tender Coconut Water Fresh', 'Naturally sweet chilled green coconut water packed with electrolytes.', 89, 'veg', 4.8, '5 min', IMG.smoothie],
+  ['rest-17', 'Urban Juice & Smoothies', 'Spiced Buttermilk (Chaas)', 'Light cooling churned yogurt seasoned with ginger, mint, and green chili.', 79, 'veg', 4.7, '5 min', IMG.smoothie],
+];
+
+function expandSeeds(category: string, seeds: readonly DishSeed[], startIndex: number): FoodItem[] {
+  return seeds.map((seed, idx) => {
+    const [
+      restaurantId,
+      restaurantName,
+      name,
+      description,
+      price,
+      dietary,
+      rating,
+      preparationTime,
+      image,
+      isBestseller,
+    ] = seed;
+    const itemNum = startIndex + idx;
+    const hasDiscount = idx % 4 === 0;
+    return {
+      id: `food-${itemNum}`,
+      restaurantId,
+      restaurantName,
+      name,
+      description,
+      price,
+      originalPrice: hasDiscount ? Math.round(price * 1.15) : undefined,
+      image,
+      category,
+      dietary,
+      rating,
+      reviewCount: 95 + ((itemNum * 37) % 420),
+      isBestseller,
+      preparationTime,
+    };
+  });
+}
+
+let cursor = 89;
+function nextChunk(category: string, seeds: readonly DishSeed[]): FoodItem[] {
+  const chunk = expandSeeds(category, seeds, cursor);
+  cursor += seeds.length;
+  return chunk;
+}
+
+export const EXTRA_CATEGORY_FOODS: FoodItem[] = [
+  ...nextChunk('Biryani', BIRYANI_SEEDS),
+  ...nextChunk('Pizza', PIZZA_SEEDS),
+  ...nextChunk('Burgers', BURGER_SEEDS),
+  ...nextChunk('Sushi', SUSHI_SEEDS),
+  ...nextChunk('South Indian', SOUTH_INDIAN_SEEDS),
+  ...nextChunk('Healthy', HEALTHY_SEEDS),
+  ...nextChunk('Mexican', MEXICAN_SEEDS),
+  ...nextChunk('Chinese', CHINESE_SEEDS),
+  ...nextChunk('Street Food', STREET_FOOD_SEEDS),
+  ...nextChunk('Asian Bowls', ASIAN_BOWLS_SEEDS),
+  ...nextChunk('Desserts', DESSERT_SEEDS),
+  ...nextChunk('Beverages', BEVERAGE_SEEDS),
+];

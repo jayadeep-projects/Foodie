@@ -1,0 +1,222 @@
+.food-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+}
+
+.food-card__media {
+  position: relative;
+  height: 184px;
+  background-color: var(--color-surface-alt);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.food-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.food-card:hover .food-card__media img {
+  transform: scale(1.05);
+}
+
+.food-card__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-primary-soft), var(--color-surface-alt));
+  color: var(--color-primary);
+}
+
+.food-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.food-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+.food-card__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.food-card__restaurant {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.food-card__rating {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-rating);
+  flex-shrink: 0;
+}
+
+.food-card__name {
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.food-card__desc {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.food-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.food-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.food-card__price-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.food-card__price {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.food-card__original {
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.food-card__prep {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
+.food-card__add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.food-card__add-btn:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  transform: translateY(-1px);
+}
+
+/* Inline Quantity Stepper */
+.food-card__stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(255, 90, 31, 0.24);
+}
+
+.food-card__stepper-btn {
+  width: 32px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-inverse);
+  transition: background-color var(--transition-fast);
+}
+
+.food-card__stepper-btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.food-card__stepper-qty {
+  min-width: 26px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Horizontal Row Variant (used on Restaurant Menu pages in Stage 4) */
+.food-card--row {
+  flex-direction: row-reverse;
+  align-items: stretch;
+}
+
+.food-card--row .food-card__media {
+  width: 170px;
+  height: auto;
+  min-height: 150px;
+}
+
+@media (max-width: 560px) {
+  .food-card--row {
+    flex-direction: column;
+  }
+
+  .food-card--row .food-card__media {
+    width: 100%;
+    height: 170px;
+  }
+}
