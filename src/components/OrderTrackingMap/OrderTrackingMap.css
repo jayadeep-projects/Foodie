@@ -1,0 +1,331 @@
+.tracking-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  padding: 16px;
+}
+
+.tracking-eta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.86rem;
+}
+
+.tracking-eta-bar--done {
+  background-color: var(--color-success-soft);
+  border-color: rgba(22, 163, 74, 0.35);
+  color: var(--color-success);
+}
+
+.tracking-eta-bar__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tracking-countdown-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background-color: #dbeafe;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.tracking-eta-bar__promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+/* Smooth Progress Bar */
+.tracking-progress-track {
+  height: 7px;
+  width: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.tracking-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #ff5a1f, #2563eb);
+  transition: width 600ms ease;
+}
+
+.tracking-progress-fill--done {
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+}
+
+/* Status Tabs: Completed (Green ✓) | Current (Active Highlight) | Upcoming (Amber/Slate) */
+.tracking-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tracking-step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  font-size: 0.79rem;
+  font-weight: 700;
+  transition: background-color 260ms ease, border-color 260ms ease, color 260ms ease;
+}
+
+.tracking-step__dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Completed tab -> crisp green with solid green tick */
+.tracking-step--done {
+  background-color: #ecfdf3;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.tracking-step--done .tracking-step__dot {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Current active tab -> vibrant blue with soft glow */
+.tracking-step--current {
+  background-color: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+.tracking-step--current .tracking-step__dot {
+  background-color: #2563eb;
+  color: #ffffff;
+  animation: current-step-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes current-step-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+}
+
+/* In-progress / upcoming tab -> warm amber/neutral tint */
+.tracking-step--upcoming {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+
+.tracking-step--upcoming .tracking-step__dot {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.tracking-map-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+
+.tracking-map {
+  width: 100%;
+  height: 260px;
+  background-color: var(--color-surface-alt);
+  z-index: 1;
+}
+
+.tracking-panel--compact .tracking-map {
+  height: 220px;
+}
+
+.tracking-map-legend {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 400;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.tracking-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot--rest { background-color: #ff5a1f; }
+.legend-dot--rider { background-color: #2563eb; }
+.legend-dot--home { background-color: #16a34a; }
+
+.tracking-pin-wrap {
+  background: none;
+  border: none;
+}
+
+.tracking-pin {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(22, 24, 29, 0.25);
+}
+
+.tracking-pin--rest { background-color: #ff5a1f; }
+.tracking-pin--home { background-color: #16a34a; }
+.tracking-pin--rider {
+  background-color: #2563eb;
+  font-size: 0.95rem;
+  animation: rider-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes rider-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45), 0 4px 14px rgba(22, 24, 29, 0.25); }
+  50% { box-shadow: 0 0 0 9px rgba(37, 99, 235, 0), 0 4px 14px rgba(22, 24, 29, 0.25); }
+}
+
+.partner-track-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.partner-track-card__left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.partner-track-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.partner-track-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.partner-track-card__name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.partner-track-card__name-row strong {
+  font-size: 0.94rem;
+  color: var(--color-text);
+}
+
+.partner-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background-color: #fef3c7;
+  color: #b45309;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.partner-track-card__vehicle {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.partner-track-card__phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.partner-call-btn {
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+}
+
+.tracking-cancelled {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 0.85rem;
+}
+
+.tracking-cancelled p {
+  margin-top: 3px;
+}
+
+@media (max-width: 640px) {
+  .tracking-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

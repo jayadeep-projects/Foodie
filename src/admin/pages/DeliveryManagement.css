@@ -1,0 +1,29 @@
+.admin-delivery {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dp-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.dp-pill--available {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.dp-pill--on-delivery {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.dp-pill--offline {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,105 @@
+.search-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.search-bar__icon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.search-bar__input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.search-bar__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-bar__clear {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.search-bar__clear:hover {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+/* Compact Navbar / Inline Variant */
+.search-bar--compact {
+  height: 44px;
+  padding: 0 10px 0 14px;
+  gap: 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.search-bar--compact:focus-within {
+  background-color: var(--color-bg);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+
+.search-bar--compact .search-bar__input {
+  font-size: 0.9rem;
+}
+
+/* Hero Variant */
+.search-bar--hero {
+  max-width: 560px;
+  padding: 7px 7px 7px 18px;
+  gap: 10px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.search-bar--hero:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft), var(--shadow-md);
+}
+
+.search-bar--hero .search-bar__input {
+  font-size: 0.96rem;
+}
+
+.search-bar__submit {
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+}
+
+@media (max-width: 640px) {
+  .search-bar--hero {
+    flex-wrap: wrap;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .search-bar--hero .search-bar__icon {
+    margin-left: 4px;
+  }
+
+  .search-bar--hero .search-bar__submit {
+    width: 100%;
+  }
+}
